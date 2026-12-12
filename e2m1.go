@@ -5,7 +5,7 @@ import "math"
 var e2m1 = [...]float32{0, 0.5, 1, 1.5, 2, 3, 4, 6}
 
 func encode(x float32) byte {
-	sign := byte(math.Float32bits(x) >> 31) << 3
+	sign := byte(math.Float32bits(x)>>31) << 3
 	x = abs(x)
 	for i := byte(0); i < 7; i++ {
 		mid := (e2m1[i] + e2m1[i+1]) / 2

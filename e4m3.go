@@ -3,7 +3,7 @@ package main
 import "math"
 
 func encode8(x float32) byte {
-	sign := byte(math.Float32bits(x) >> 31) << 7
+	sign := byte(math.Float32bits(x)>>31) << 7
 	x = abs(x)
 	if x >= 448 {
 		return sign | 126
@@ -25,7 +25,7 @@ func encode8(x float32) byte {
 }
 
 func decode8(code byte) float32 {
-	exp := int(code>>3 & 15)
+	exp := int(code >> 3 & 15)
 	mant := int(code & 7)
 	if exp == 15 && mant == 7 {
 		return float32(math.NaN())
